@@ -31,5 +31,29 @@ public class Item {
     public void setId(long id) {
         this.id = id;
     }
+
+    public boolean addStock(int quantity) {
+        if (quantity <= 0) {
+            return false;
+        }
+        stockQuantity += quantity;
+        return true;
+    }
+
+    public boolean removeStock(int quantity) {
+        if (quantity <= 0) {
+            return false;
+        }
+        if (quantity > stockQuantity) {
+            return false;
+        }
+        stockQuantity -= quantity;
+        return true;
+    }
+
+    public boolean isSoldOut() {
+        return stockQuantity == 0;
+    }
+
 }
 
